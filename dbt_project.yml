@@ -33,3 +33,5 @@ models:
   Airbnb_dbt_snowflake:
     # This config will be applied to all models within the example/ directory
     +materialized: view
+    dim:
+      +materialized: table
