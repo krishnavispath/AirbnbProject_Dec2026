@@ -1,6 +1,6 @@
 with raw_reviews as (
     select *
-    from AIRBNB_DBT.RAW_AIRBNB.RAW_REVIEWS
+    from {{ source('my_airbnb', 'my_reviews') }}
 )
 select
     listing_id,

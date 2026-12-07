@@ -1,6 +1,6 @@
 with raw_hosts as (
     select *
-    from AIRBNB_DBT.RAW_AIRBNB.RAW_HOSTS
+    from {{ source('my_airbnb', 'my_hosts') }}
 )
 select
     id as host_id,
