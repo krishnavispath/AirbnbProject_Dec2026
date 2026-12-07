@@ -1,0 +1,10 @@
+sources:
+  - name: my_airbnb
+    schema: RAW_AIRBNB
+    tables:
+      - name: my_hosts
+        identifier: raw_hosts
+      - name: my_listings
+        identifier: raw_listings
+      - name: my_reviews
+        identifier: raw_reviews
