@@ -1,5 +1,9 @@
 models:
   - name: dim_listings_cleansed
+    data_tests:
+      - minimum_row_count:
+          arguments:
+            min_rows: 100
     columns:
       - name: listing_id
         data_tests:
@@ -20,6 +24,16 @@ models:
           - accepted_values:
               arguments:
                 values: ['Entire home/apt', 'Private room', 'Shared room', 'Hotel room']
+
+      - name: minimum_nights
+        data_tests:
+          - not_null
+          - positive_values
+
+      - name: price
+        data_tests:
+          - not_null
+          - positive_values
 
   - name: dim_hosts_cleansed
     config:
