@@ -1,16 +1,19 @@
 models:
   - name: dim_listings_cleansed
+    description: "Cleansed dimension table for Airbnb listings"
     data_tests:
       - minimum_row_count:
           arguments:
             min_rows: 100
     columns:
       - name: listing_id
+        description: "Primary key for each listing"
         data_tests:
           - not_null
           - unique
 
       - name: host_id
+        description: "Foreign key referencing the host table"
         data_tests:
           - not_null
           - relationships:
@@ -19,6 +22,7 @@ models:
                 field: host_id
 
       - name: room_type
+        description: "Type of room available for booking"
         data_tests:
           - not_null
           - accepted_values:
@@ -26,27 +30,35 @@ models:
                 values: ['Entire home/apt', 'Private room', 'Shared room', 'Hotel room']
 
       - name: minimum_nights
+        description: '{{ doc("dim_listings_cleansed_minimum_nights") }}'
         data_tests:
           - not_null
           - positive_values
 
       - name: price
+        description: "Price per night for the listing"
         data_tests:
           - not_null
           - positive_values
 
   - name: dim_hosts_cleansed
+    description: "Cleansed dimension table for Airbnb hosts"
     config:
       contract:
         enforced: true
     columns:
       - name: host_id
         data_type: integer
+        description: "Primary key for each host"
       - name: host_name
+        description: "Name of the host"
         data_type: string
       - name: is_superhost
+        description: "Indicates if the host is a superhost"
         data_type: boolean
       - name: created_at
+        description: "Timestamp when the host was created"
         data_type: timestamp
       - name: updated_at
+        description: "Timestamp when the host was last updated"
         data_type: timestamp
